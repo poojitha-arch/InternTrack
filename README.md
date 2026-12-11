@@ -22,7 +22,7 @@ Users can register, log in, add internship applications, and monitor their appli
 
 \- Protected internship APIs
 
-\- Add internship applications
+\- Add and track internship applications
 
 \- Track application status:
 
@@ -36,11 +36,11 @@ Users can register, log in, add internship applications, and monitor their appli
 
 &#x20; - Rejected
 
-\- Store company, role, stipend, deadline, interview date, and notes
+\- Store company name, role, stipend, deadline, status, and notes
 
 \- Dashboard with application statistics
 
-\- User-specific internship data
+\- User-specific internship records
 
 \- MongoDB database integration
 
@@ -50,7 +50,7 @@ Users can register, log in, add internship applications, and monitor their appli
 
 
 
-\*\*Frontend\*\*
+\### Frontend
 
 \- React.js
 
@@ -64,7 +64,7 @@ Users can register, log in, add internship applications, and monitor their appli
 
 
 
-\*\*Backend\*\*
+\### Backend
 
 \- Node.js
 
@@ -86,9 +86,7 @@ Users can register, log in, add internship applications, and monitor their appli
 
 ```text
 
-InternStack/
-
-│
+InternTrack/
 
 ├── client/
 
@@ -146,15 +144,15 @@ InternStack/
 
 
 
-\### 1. Clone the repository
+\### 1. Clone the Repository
 
 
 
 ```bash
 
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
+git clone https://github.com/poojitha-arch/InternTrack.git
 
-cd InternStack
+cd InternTrack
 
 ```
 
@@ -174,7 +172,7 @@ npm install
 
 
 
-Create a `.env` file inside the `server` folder:
+Create a `.env` file inside the `server` directory:
 
 
 
@@ -190,7 +188,7 @@ JWT\_SECRET=your\_secret\_key
 
 
 
-Start the backend:
+Start the backend server:
 
 
 
@@ -202,7 +200,7 @@ npm run dev
 
 
 
-The backend runs at:
+Backend runs at:
 
 
 
@@ -214,7 +212,7 @@ The backend runs at:
 
 
 
-Open another terminal:
+Open a separate terminal from the project root:
 
 
 
@@ -230,7 +228,7 @@ npm run dev
 
 
 
-Open the Vite URL shown in your terminal, usually:
+Open the local URL displayed in your terminal, usually:
 
 
 
@@ -250,9 +248,9 @@ Open the Vite URL shown in your terminal, usually:
 
 |---|---|---|
 
-| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/register` | Register a new user |
 
-| POST | `/api/auth/login` | Login a user |
+| POST | `/api/auth/login` | Login user |
 
 
 
@@ -276,7 +274,7 @@ Open the Vite URL shown in your terminal, usually:
 
 
 
-Internship endpoints require JWT authentication.
+All internship endpoints require JWT authentication.
 
 
 
@@ -284,41 +282,7 @@ Internship endpoints require JWT authentication.
 
 
 
-\- Passwords are hashed before storage.
+\- Passwords are hashed using bcrypt before storage.
 
-\- JWT authentication protects internship routes.
-
-\- Users can access only their own internship records.
-
-\- Environment variables are excluded from Git using `.gitignore`.
-
-
-
-\## Database
-
-
-
-MongoDB Atlas is used to store user accounts and internship application records.
-
-
-
-\## Future Improvements
-
-
-
-\- Edit and delete internship applications through the UI
-
-\- Advanced search and filtering
-
-\- Interview reminders
-
-\- Application deadline notifications
-
-
-
-\## Author
-
-
-
-Developed as a MERN Stack Software Developer Internship Assessment Project.
+\-
 
