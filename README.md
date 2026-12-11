@@ -2,11 +2,15 @@
 
 
 
-InternTrack is a MERN stack web application that helps students manage and track their internship applications in one place.
+\## Project Description
 
 
 
-Users can register, log in, add internship applications, and monitor their application progress through a dashboard.
+InternTrack is a MERN stack web application designed to help students organize and track their internship applications in one place.
+
+
+
+Users can create an account, log in, add internship applications, and monitor their application progress through a personalized dashboard.
 
 
 
@@ -14,17 +18,17 @@ Users can register, log in, add internship applications, and monitor their appli
 
 
 
-\- User registration and login
+\- User registration and login.
 
-\- Secure password hashing using bcrypt
+\- Password hashing using bcrypt.
 
-\- JWT-based authentication
+\- JWT-based authentication.
 
-\- Protected internship APIs
+\- Protected internship APIs.
 
-\- Add and track internship applications
+\- Add and view internship applications.
 
-\- Track application status:
+\- Track application statuses:
 
 &#x20; - Applied
 
@@ -36,35 +40,33 @@ Users can register, log in, add internship applications, and monitor their appli
 
 &#x20; - Rejected
 
-\- Store company name, role, stipend, deadline, status, and notes
+\- Store company name, role, stipend, deadline, status, and notes.
 
-\- Dashboard with application statistics
+\- Dashboard statistics for internship applications.
 
-\- User-specific internship records
-
-\- MongoDB database integration
+\- User-specific internship records.
 
 
 
-\## Tech Stack
+\## Technologies Used
 
 
 
-\### Frontend
+\*\*Frontend\*\*
 
 \- React.js
 
 \- Vite
 
-\- Axios
-
 \- React Router
+
+\- Axios
 
 \- CSS
 
 
 
-\### Backend
+\*\*Backend\*\*
 
 \- Node.js
 
@@ -74,9 +76,37 @@ Users can register, log in, add internship applications, and monitor their appli
 
 \- Mongoose
 
-\- JSON Web Token (JWT)
+\- JWT
 
 \- bcryptjs
+
+
+
+\## Application Architecture
+
+
+
+InternTrack follows a client-server architecture.
+
+
+
+1\. React frontend handles user interaction and displays application data.
+
+2\. Axios communicates with the backend REST APIs.
+
+3\. Express.js handles API requests and routes them to controllers.
+
+4\. JWT middleware protects internship routes and identifies authenticated users.
+
+5\. Mongoose models interact with MongoDB for data storage.
+
+
+
+\*\*Request flow:\*\*
+
+
+
+React UI → Axios → Express Routes → JWT Middleware → Controllers → Mongoose → MongoDB
 
 
 
@@ -90,15 +120,13 @@ InternTrack/
 
 ├── client/
 
-│   ├── public/
-
 │   └── src/
 
 │       ├── pages/
 
-│       │   ├── Register.jsx
-
 │       │   ├── Login.jsx
+
+│       │   ├── Register.jsx
 
 │       │   └── Dashboard.jsx
 
@@ -108,9 +136,9 @@ InternTrack/
 
 │       ├── App.jsx
 
-│       └── main.jsx
+│       ├── App.css
 
-│
+│       └── index.css
 
 ├── server/
 
@@ -126,11 +154,7 @@ InternTrack/
 
 │   ├── routes/
 
-│   ├── server.js
-
-│   └── package.json
-
-│
+│   └── server.js
 
 ├── .gitignore
 
@@ -144,7 +168,7 @@ InternTrack/
 
 
 
-\### 1. Clone the Repository
+\### 1. Clone the repository
 
 
 
@@ -158,7 +182,7 @@ cd InternTrack
 
 
 
-\### 2. Backend Setup
+\### 2. Backend setup
 
 
 
@@ -172,7 +196,7 @@ npm install
 
 
 
-Create a `.env` file inside the `server` directory:
+Create a `.env` file inside the server directory:
 
 
 
@@ -188,7 +212,7 @@ JWT\_SECRET=your\_secret\_key
 
 
 
-Start the backend server:
+Start the backend:
 
 
 
@@ -200,19 +224,11 @@ npm run dev
 
 
 
-Backend runs at:
+\### 3. Frontend setup
 
 
 
-`http://localhost:5000`
-
-
-
-\### 3. Frontend Setup
-
-
-
-Open a separate terminal from the project root:
+Open another terminal:
 
 
 
@@ -228,11 +244,11 @@ npm run dev
 
 
 
-Open the local URL displayed in your terminal, usually:
+Open the local URL displayed by Vite, usually:
 
 
 
-`http://localhost:5173`
+http://localhost:5173
 
 
 
@@ -248,9 +264,9 @@ Open the local URL displayed in your terminal, usually:
 
 |---|---|---|
 
-| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/register` | Register a user |
 
-| POST | `/api/auth/login` | Login user |
+| POST | `/api/auth/login` | Login a user |
 
 
 
@@ -264,7 +280,7 @@ Open the local URL displayed in your terminal, usually:
 
 | POST | `/api/internships` | Add an internship |
 
-| GET | `/api/internships` | Get user's internships |
+| GET | `/api/internships` | Get user internships |
 
 | GET | `/api/internships/stats` | Get dashboard statistics |
 
@@ -282,7 +298,145 @@ All internship endpoints require JWT authentication.
 
 
 
-\- Passwords are hashed using bcrypt before storage.
+\- Passwords are hashed using bcryptjs.
 
-\-
+\- JWT authentication is used for protected routes.
+
+\- Internship records are associated with authenticated users.
+
+\- Backend queries enforce user-specific data access.
+
+\- Environment variables are excluded from Git using `.gitignore`.
+
+
+
+\## Screenshots and Demonstration
+
+
+
+\### InternTrack Dashboard
+
+
+
+!\[InternTrack Dashboard](docs/screenshots/dashboard.png)
+
+\### Development Activities
+
+
+
+\*\*1. Application Architecture Review\*\*
+
+
+
+\- Used Code0 to inspect the frontend and backend structure.
+
+\- Reviewed authentication, API routes, database models, and request flow.
+
+\- Independently checked the reported architecture against the project source files.
+
+\- Outcome: Improved understanding of the complete MERN application structure.
+
+
+
+\*\*2. Backend Security Review\*\*
+
+
+
+\- Used Code0 to review authentication, JWT middleware, password hashing, and user-specific data access.
+
+\- Independently reviewed the relevant middleware, controllers, and route implementations.
+
+\- Outcome: Identified security strengths and areas for improvement, including login rate limiting and input validation.
+
+
+
+\*\*3. Frontend Quality Review\*\*
+
+
+
+\- Used Code0 to inspect frontend functionality and API integration.
+
+\- Reviewed its findings against the existing React pages and Axios service.
+
+\- Outcome: Identified missing loading states, route protection, and incomplete search and update UI functionality.
+
+
+
+\*\*4. Project Readiness Review\*\*
+
+
+
+\- Used Code0 to evaluate project structure, setup instructions, documentation, and testing readiness.
+
+\- Independently reviewed the repository, Git status, and implementation.
+
+\- Outcome: Identified documentation and manual testing tasks required before submission.
+
+
+
+\*\*5. Responsive Frontend Styling\*\*
+
+
+
+\- Used Code0 to improve the existing login, registration, and dashboard styling.
+
+\- Restricted the changes to `client/src/index.css` and `client/src/App.css`.
+
+\- Independently reviewed the CSS diff and opened the application in the browser to inspect the dashboard.
+
+\- Outcome: Added a consistent navy-and-blue design with responsive layouts.
+
+
+
+\## Testing and Known Limitations
+
+
+
+The application requires manual testing of registration, login, internship creation, dashboard statistics, logout, and user-specific data access before final release.
+
+
+
+Current known limitations:
+
+
+
+\- Search and update APIs exist, but corresponding UI functionality is not exposed.
+
+\- No delete functionality is currently exposed.
+
+\- Automated test coverage has not been established.
+
+\- Login rate limiting and further input validation can be improved.
+
+
+
+\## Future Improvements
+
+
+
+\- Add internship editing and deletion through the UI.
+
+\- Add search and filtering functionality.
+
+\- Introduce loading and improved error states.
+
+\- Add automated backend and frontend tests.
+
+\- Add internship deadline reminders.
+
+
+
+\## Author
+
+
+
+\*\*Dhonipati Poojitha\*\*
+
+
+
+GitHub: https://github.com/poojitha-arch
+
+
+
+\*\*Project Repository:\*\* https://github.com/poojitha-arch/InternTrack
 
