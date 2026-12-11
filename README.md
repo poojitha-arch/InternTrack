@@ -316,11 +316,7 @@ All internship endpoints require JWT authentication.
 
 \### InternTrack Dashboard
 
-
-
-!\[InternTrack Dashboard](docs/screenshots/dashboard.png)
-
-\### Development Activities
+!\[InternTrack Dashboard](docs/screenshots/screenshot.png)### Development Activities
 
 
 
